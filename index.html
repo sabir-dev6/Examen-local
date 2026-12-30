@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examens locaux maths 3AC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan : carnet de révision Zone de Math. Bandeau bleu marine de la marque, liste de 20 examens,
+   puis lecteur plein écran : sujet et correction comme deux feuilles, en onglets ou côte à côte. */
+:root{
+  --brand:#1f3b63; --brand-ink:#ffffff;
+  --paper:#eef1f6; --surface:#ffffff; --ink:#16243a; --muted:#56667e; --line:#d3dae6;
+  --accent:#1f4f8f; --accent-soft:#e2ebf8; --red:#b93a2b; --red-soft:#fbe9e6; --ok:#1d7a4f; --ok-soft:#e1f3ea;
+  --display:"Poppins","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(22,36,58,.08),0 6px 18px rgba(22,36,58,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --brand:#162a47; --paper:#0e1622; --surface:#172234; --ink:#e7ecf4; --muted:#9aa9bf; --line:#2a3a52;
+  --accent:#8db6ee; --accent-soft:#1f3350; --red:#f08a7b; --red-soft:#3a201d; --ok:#6fd0a0; --ok-soft:#173326;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --brand:#162a47; --paper:#0e1622; --surface:#172234; --ink:#e7ecf4; --muted:#9aa9bf; --line:#2a3a52;
+  --accent:#8db6ee; --accent-soft:#1f3350; --red:#f08a7b; --red-soft:#3a201d; --ok:#6fd0a0; --ok-soft:#173326;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 17px/1.45 var(--body)}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--brand);color:var(--brand-ink)}
+.topbar img{width:40px;height:40px;flex:none}
+.topbar b{font:600 16px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.topbar span{display:block;font-size:14px;opacity:.8}
+</style>
+<header class="topbar">
+  <img id="logo" alt="" width="40" height="40">
+  <div><b>Zone de Math · Collège</b><span>Mathématiques · 3e année collège</span></div>
+</header>
+
+<style>
+#home{flex:1;min-height:0;overflow-y:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.intro h1{margin:0 0 6px;font:700 clamp(26px,4.6vw,38px)/1.15 var(--display);text-wrap:balance}
+.intro p{margin:0;color:var(--muted);max-width:60ch}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.filters input{flex:1 1 240px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.count{color:var(--muted);font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;height:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;transition:transform .12s,box-shadow .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
+.num{grid-row:span 3;font:700 30px/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+.card h2{margin:0;font:600 17px/1.25 var(--display);text-wrap:balance}
+.card .where{color:var(--muted);font-size:15px;min-height:1.45em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13.5px}
+.tag{padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.soutien{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:12px 16px;border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:12px;background:var(--surface);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+.soutien strong{display:block;font-size:1.2em;color:var(--red)}
+.soutien a{display:inline-block;padding:6px 0;font-family:var(--body);font-weight:600;color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+</style>
+<main id="home">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Examens normalisés locaux</h1>
+      <p>20 sujets de 2018 à 2025, chacun avec sa correction détaillée. Choisis un examen, travaille le sujet, puis ouvre la correction.</p>
+    </div>
+    <aside class="soutien" lang="ar" dir="rtl">
+      <div><strong>حصص الدعم</strong><span>للاستفسار والتسجيل، تواصلوا معنا عبر البريد الإلكتروني:</span></div>
+      <a href="mailto:Boussettasabir24@gmail.com" dir="ltr" lang="fr">📧 Boussettasabir24@gmail.com</a>
+    </aside>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Chercher un établissement ou une ville" aria-label="Chercher un établissement ou une ville" autocomplete="off">
+      <div class="chips" id="years" role="group" aria-label="Filtrer par année"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>Aucun examen ne correspond. Efface la recherche ou choisis « Toutes ».</p>
+  </div>
+</main>
+
+<style>
+#exam{flex:1;min-height:0;display:flex;flex-direction:column}
+.bar{flex:none;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .grow{flex:1 1 220px;min-width:0;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;color:inherit}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sq{width:40px;padding:0;font-size:20px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+#done[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+#pick{flex:1;min-width:0;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;text-overflow:ellipsis}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:transparent;cursor:pointer;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.seg button[data-mode="correction"][aria-pressed="true"]{background:var(--red);color:var(--surface)}
+.zoom{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.zoom output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.panes{flex:1;min-height:0;position:relative}
+.pane{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 40px}
+.panes[data-mode="sujet"] .pane-c,.panes[data-mode="correction"] .pane-s{visibility:hidden;pointer-events:none}
+.panes[data-mode="split"]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+.panes[data-mode="split"] .pane{position:static}
+.panes[data-mode="split"] .pane-c{border-left:1px solid var(--line)}
+.stack{width:calc(min(100%,900px)*var(--z,1));margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.label{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.label strong{font:700 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.pane-c .label strong{background:var(--red-soft);color:var(--red)}
+.label span{color:var(--muted);font-size:15px}
+.sheet{margin:0;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
+.sheet img{display:block;width:100%;height:auto;cursor:zoom-in}
+.end{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:6px}
+.only-wide{display:none}
+@media (min-width:1000px){.only-wide{display:inline-flex}}
+@media (max-width:719px){
+  body.in-exam .topbar{display:none}
+  .bar{padding:6px 8px;gap:6px}
+  .bar .grow{flex:1 1 200px}
+  .seg{flex:1 1 180px}.seg button{flex:1;padding:6px 8px}
+  .zoom output{display:none}
+  .long{display:none}
+  .pane{padding:10px 8px 32px}
+}
+</style>
+<section id="exam" hidden>
+  <div class="bar">
+    <a class="btn" href="#accueil" aria-label="Retour à la liste des examens">← <span class="long">Examens</span></a>
+    <div class="grow">
+      <select id="pick" aria-label="Choisir un examen"></select>
+      <button class="btn sq" id="prev" type="button" aria-label="Examen précédent">‹</button>
+      <button class="btn sq" id="next" type="button" aria-label="Examen suivant">›</button>
+    </div>
+    <div class="seg" role="group" aria-label="Affichage">
+      <button type="button" data-mode="sujet">Sujet</button>
+      <button type="button" data-mode="correction">Correction</button>
+      <button type="button" data-mode="split" class="only-wide">Côte à côte</button>
+    </div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button class="btn sq" id="zout" type="button" aria-label="Réduire">−</button>
+      <output id="zval">100 %</output>
+      <button class="btn sq" id="zin" type="button" aria-label="Agrandir">+</button>
+    </div>
+    <button class="btn" id="done" type="button" aria-pressed="false">✓ <span class="long">Fait</span></button>
+  </div>
+  <div class="panes" id="panes" data-mode="sujet">
+    <div class="pane pane-s" id="paneS" tabindex="0"></div>
+    <div class="pane pane-c" id="paneC" tabindex="0"></div>
+  </div>
+</section>
+
+
+
+<!-- Pages des sujets (s) et des corrections (c), en WebP base64 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// n, établissement, ville, type, année, session, pages du sujet, pages de la correction
+const EXAMS=[
+ [1,"Yaacoub El Mansour","Marrakech","Normalisé local",2025,"Janvier 2025",4,4],
+ [2,"Oulad Moumna","Chichaoua","Normalisé local",2025,"Janvier 2025",4,4],
+ [3,"Ibn Sina","Essaouira","Local",2025,"Janvier 2025",2,5],
+ [4,"Académie de Marrakech-Safi","","Normalisé local",2022,"Février 2022",2,5],
+ [5,"Hssan Bnou Tabet","","Normalisé local",2025,"Janvier 2025",5,5],
+ [6,"Tensift — La Pionnière","Marrakech","Normalisé local",2025,"Janvier 2025",4,4],
+ [7,"Abdelkrim Eddaoudi","Fès","Normalisé local",2025,"Examen blanc 2025",2,6],
+ [8,"Manarat Al Firdaous","Khémisset","Local",2025,"Janvier 2025",3,6],
+ [9,"Al Housna","Marrakech","Normalisé local",2024,"Février 2024",4,4],
+ [10,"Zineb Ennafzaouia","Khémisset","Local",2024,"Février 2024",2,5],
+ [11,"Attakadoum","Guercif","Normalisé local",2023,"Janvier 2023",2,5],
+ [12,"Zerktouni","Taourirt","Normalisé local",2023,"Année 2022/2023",3,4],
+ [13,"Attacharouk","Casablanca","Normalisé local",2023,"Année 2022/2023",4,6],
+ [14,"Yanboue Ennour","","Normalisé local",2023,"Janvier 2023",6,5],
+ [15,"GPK L’Excellence","","Local",2023,"Janvier 2023",4,5],
+ [16,"Attakadoum","Guercif","Normalisé local",2022,"Février 2022",2,5],
+ [17,"Omar Ibn Al Khattab","","Normalisé local",2022,"Année 2021/2022",2,4],
+ [18,"Les Oliviers","Casablanca-Settat","Normalisé local",2022,"Février 2022",2,5],
+ [19,"Mohamed Elqorri","","Local",2020,"Janvier 2020",2,6],
+ [20,"Al Akkad","Tanger","Normalisé local",2018,"Janvier 2018",1,5]
+].map(([n,name,city,type,year,session,s,c])=>({n,name,city,type,year,session,s,c}));
+const W=900,H=1273, ZOOMS=[1,1.25,1.5,2,2.5,3];
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,"0");
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IMG=k=>"assets/"+k+".webp";
+document.getElementById("logo").src=IMG("logo");
+const store={get(k,d){try{const v=localStorage.getItem("zdm3ac:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem("zdm3ac:"+k,JSON.stringify(v))}catch(e){}}};
+const wide=matchMedia("(min-width:1000px)");
+let done=new Set(store.get("done",[])), mode=store.get("mode","sujet"), zi=0, current=null, q="", year="all";
+
+/* ---------- Liste ---------- */
+function drawYears(){
+  const ys=["all",...[...new Set(EXAMS.map(e=>e.year))].sort((a,b)=>b-a)];
+  $("years").innerHTML=ys.map(y=>`<button type="button" class="chip" data-y="${y}" aria-pressed="${String(y)===String(year)}">${y==="all"?"Toutes":y}</button>`).join("");
+}
+function drawGrid(){
+  const k=norm(q.trim());
+  const list=EXAMS.filter(e=>(year==="all"||e.year==year)&&(!k||norm(e.name+" "+e.city+" "+e.year+" "+e.type).includes(k)));
+  $("grid").innerHTML=list.map(e=>`<li><a class="card" href="#examen-${pad(e.n)}">
+    <span class="num">${pad(e.n)}</span>
+    <h2>${esc(e.name)}</h2>
+    <span class="where">${esc(e.city||e.session)}</span>
+    <span class="tags"><span class="tag">${e.year}</span><span class="tag">${e.type}</span>${done.has(e.n)?'<span class="tag done">✓ Fait</span>':""}</span>
+  </a></li>`).join("");
+  $("empty").hidden=list.length>0;
+  const d=EXAMS.filter(e=>done.has(e.n)).length;
+  $("count").textContent=`${list.length} examen${list.length>1?"s":""} affiché${list.length>1?"s":""}`+(d?` · ${d} sur ${EXAMS.length} marqué${d>1?"s":""} comme fait${d>1?"s":""}`:"");
+}
+$("q").addEventListener("input",e=>{q=e.target.value;drawGrid()});
+$("years").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;year=b.dataset.y;drawYears();drawGrid()});
+
+/* ---------- Lecteur ---------- */
+$("pick").innerHTML=EXAMS.map(e=>`<option value="${e.n}">N° ${pad(e.n)} · ${esc(e.name)}${e.city?" — "+esc(e.city):""} (${e.year})</option>`).join("");
+function sheets(kind,e){
+  const total=kind==="s"?e.s:e.c, word=kind==="s"?"Sujet":"Correction";
+  let h="";
+  for(let i=1;i<=total;i++) h+=`<figure class="sheet"><img src="${IMG(kind+pad(e.n)+"-"+i)}" width="${W}" height="${H}" ${i>1?'loading="lazy"':""} decoding="async" alt="${word} de l’examen n° ${pad(e.n)}, page ${i} sur ${total}"></figure>`;
+  return h;
+}
+function drawExam(e){
+  current=e; $("pick").value=e.n;
+  const title=`${esc(e.name)}${e.city?" — "+esc(e.city):""}`, nxt=EXAMS[e.n]; // EXAMS[e.n] = examen suivant
+  $("paneS").innerHTML=`<div class="stack"><div class="label"><strong>Sujet</strong><span>N° ${pad(e.n)} · ${title} · ${esc(e.session)} · ${e.s} page${e.s>1?"s":""}</span></div>${sheets("s",e)}
+    <div class="end"><button class="btn primary" type="button" data-go="correction">Voir la correction</button></div></div>`;
+  $("paneC").innerHTML=`<div class="stack"><div class="label"><strong>Correction</strong><span>N° ${pad(e.n)} · ${title} · ${e.c} page${e.c>1?"s":""}</span></div>${sheets("c",e)}
+    <div class="end"><button class="btn" type="button" data-go="sujet">Revoir le sujet</button>${nxt?`<a class="btn primary" href="#examen-${pad(nxt.n)}">Examen suivant : n° ${pad(nxt.n)} →</a>`:""}</div></div>`;
+  $("paneS").scrollTop=$("paneC").scrollTop=0;
+  $("prev").disabled=e.n===1; $("next").disabled=e.n===EXAMS.length;
+  drawDone(); applyZoom();
+}
+function drawDone(){const on=current&&done.has(current.n);$("done").setAttribute("aria-pressed",on);$("done").title=on?"Marqué comme fait. Cliquer pour retirer.":"Marquer cet examen comme fait"}
+function setMode(m,keep){
+  if(m==="split"&&!wide.matches) m="sujet";
+  mode=m; if(!keep) store.set("mode",m);
+  $("panes").dataset.mode=m;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+}
+function applyZoom(){
+  const z=ZOOMS[zi];
+  for(const p of [$("paneS"),$("paneC")]){
+    const r=p.scrollHeight?p.scrollTop/p.scrollHeight:0;
+    p.style.setProperty("--z",z); p.scrollTop=r*p.scrollHeight;
+  }
+  $("zval").textContent=Math.round(z*100)+" %";
+  $("zout").disabled=zi===0; $("zin").disabled=zi===ZOOMS.length-1;
+}
+const go=n=>show(n,true);
+$("pick").addEventListener("change",e=>go(+e.target.value));
+$("prev").addEventListener("click",()=>current&&current.n>1&&go(current.n-1));
+$("next").addEventListener("click",()=>current&&current.n<EXAMS.length&&go(current.n+1));
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.mode)});
+$("zin").addEventListener("click",()=>{if(zi<ZOOMS.length-1){zi++;applyZoom()}});
+$("zout").addEventListener("click",()=>{if(zi>0){zi--;applyZoom()}});
+$("done").addEventListener("click",()=>{if(!current)return;done.has(current.n)?done.delete(current.n):done.add(current.n);store.set("done",[...done]);drawDone();drawGrid()});
+$("panes").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){setMode(mode==="split"?"split":b.dataset.go);if(mode!=="split")(b.dataset.go==="sujet"?$("paneS"):$("paneC")).scrollTop=0}});
+$("panes").addEventListener("dblclick",e=>{if(e.target.tagName==="IMG"){zi=zi===0?3:0;applyZoom()}});
+wide.addEventListener("change",()=>setMode(mode,true));
+
+/* ---------- Navigation : état en mémoire, historique si le navigateur l'autorise ---------- */
+const fromHash=h=>{const m=/^#examen-(\d{1,2})$/.exec(h||"");return m&&EXAMS[+m[1]-1]?+m[1]:0};
+function show(n,push){
+  const e=EXAMS[n-1]||null;
+  $("home").hidden=!!e; $("exam").hidden=!e; document.body.classList.toggle("in-exam",!!e);
+  if(e){ if(!current||current.n!==e.n) drawExam(e); document.title=`Examen n° ${pad(e.n)} · ${e.name}`; }
+  else { document.title="Examens locaux maths 3AC"; drawGrid(); }
+  if(push){try{history.pushState({n:e?e.n:0},"",e?"#examen-"+pad(e.n):"#accueil")}catch(err){}}
+}
+document.addEventListener("click",ev=>{
+  const a=ev.target.closest&&ev.target.closest('a[href^="#"]'); if(!a)return;
+  ev.preventDefault(); show(fromHash(a.getAttribute("href")),true);
+});
+addEventListener("popstate",ev=>show(ev.state&&typeof ev.state.n==="number"?ev.state.n:fromHash(location.hash),false));
+function route(){show(fromHash(location.hash),false)}
+function start(d){
+  q=d.q||""; year=d.year||"all"; $("q").value=q;
+  if(d.mode) mode=d.mode; if(Number.isInteger(d.zi)) zi=d.zi;
+  drawYears(); drawGrid(); setMode(mode,true); route();
+}
+start({});
+</script>
+</body>
+</html>
